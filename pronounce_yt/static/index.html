@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pronounce YT</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Pronounce YT</h1>
+    <form id="load-form" autocomplete="off">
+      <input id="url-input" type="text" required
+             placeholder="Pega un link de YouTube (o el ID del video)" aria-label="Link de YouTube">
+      <button type="submit">Cargar</button>
+    </form>
+  </header>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <main id="app" class="layout" hidden>
+    <section class="left">
+      <div class="video-wrap"><div id="player"></div></div>
+      <p class="video-meta"><strong id="video-title"></strong> <span id="source-note"></span></p>
+
+      <section class="practice" aria-label="Práctica de la frase actual">
+        <div class="phrase-head">
+          <span id="phrase-pos"></span>
+          <span id="phrase-time"></span>
+          <span id="reps" class="reps"></span>
+        </div>
+
+        <p id="current-text" class="current-text"></p>
+
+        <div class="controls">
+          <button type="button" id="btn-prev" title="Frase anterior (←)">◀ Anterior</button>
+          <button type="button" id="btn-replay" class="primary" title="Escuchar la frase desde el principio (R)">▶ Escuchar frase</button>
+          <button type="button" id="btn-next" title="Frase siguiente (→)">Siguiente ▶</button>
+          <button type="button" id="btn-loop" aria-pressed="false" title="Repetir la frase en bucle (B)">↻ Bucle</button>
+          <label class="speed">Velocidad <select id="speed"></select></label>
+          <button type="button" id="btn-hide" aria-pressed="false" title="Ocultar el texto para practicar solo escuchando (O)">Ocultar texto</button>
+        </div>
+
+        <textarea id="dictation" rows="2" spellcheck="false"
+                  placeholder="Escribe lo que escuchas… (Ctrl+Enter vuelve a reproducir la frase, Esc sale del cuadro)"></textarea>
+
+        <p class="hint">
+          Atajos: <kbd>Espacio</kbd> reproducir/pausar · <kbd>R</kbd> escuchar frase · <kbd>←</kbd>/<kbd>→</kbd> anterior/siguiente ·
+          <kbd>B</kbd> bucle · <kbd>O</kbd> ocultar texto. Si no responden, haz clic fuera del video.
+        </p>
+      </section>
+    </section>
+
+    <section class="right" aria-label="Transcripción">
+      <h2>Transcripción <small>(clic en una frase para escucharla)</small></h2>
+      <ol id="transcript" class="transcript"></ol>
+    </section>
+  </main>
+</body>
+</html>

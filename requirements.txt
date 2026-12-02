@@ -1,0 +1,4 @@
+fastapi>=0.165,<1
+uvicorn>=0.55,<1
+# YouTube cambia a menudo; si dejan de cargar los subtítulos, actualiza yt-dlp.
+yt-dlp[default]>=2026.11.23
